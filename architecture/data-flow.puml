@@ -1,0 +1,21 @@
+@startuml
+
+start
+
+:Load Rules;
+:Query OpenSearch;
+:Apply Rule Logic;
+
+if (Threshold Met?) then (Yes)
+
+:Create Alert Object;
+:Write to OpenSearch;
+:Write to PostgreSQL;
+
+endif
+
+:Sleep 60s;
+
+stop
+
+@enduml

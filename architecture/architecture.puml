@@ -1,0 +1,40 @@
+@startuml
+actor Analyst
+
+
+node "Linux Endpoint" {
+component Filebeat
+}
+
+
+node "Windows Endpoint" {
+component Winlogbeat
+component Sysmon
+}
+
+
+node "SIEM Core" {
+component OpenSearch
+component Dashboards
+component "Alerting Plugin"
+component "Python Detection Engine"
+database PostgreSQL
+}
+
+
+Filebeat --> OpenSearch
+Winlogbeat --> OpenSearch
+Sysmon --> Winlogbeat
+
+
+OpenSearch --> "Alerting Plugin"
+OpenSearch --> "Python Detection Engine"
+
+
+"Python Detection Engine" --> PostgreSQL
+"Alerting Plugin" --> PostgreSQL
+
+
+Analyst --> Dashboards
+Dashboards --> OpenSearch
+@enduml
